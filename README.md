@@ -22,3 +22,25 @@ The scripts were run on the IBU cluster (SLURM, Apptainer containers). Paths are
 | 04_figures | 05-plot_structural_qc.sh/.R | AED cumulative distribution, gene vs TE circos plot (circlize), BUSCO bar plot |
 | 03_synteny | 07-run_genespace.sh, 07-genespace.R | GENESPACE (DIAMOND2, OrthoFinder, MCScanX): synteny and pangenome. The dotplot and riparian plots are written by GENESPACE |
 | 03_synteny | 08-process_pangenome.sh/.R | Pangenome classes (core, soft-core, dispensable, private), per-accession table and FLC check |
+
+## How to run
+
+The scripts are provided as they were run on the IBU cluster (SLURM, Apptainer). Paths such as `WORKDIR` and `GENOME` are those of the author and must be adapted. The Flye assembly and the Trinity transcripts are inputs and are not included. Course resources are read from `/data/courses/genome_annotation_resources/2026`.
+
+Layout on the cluster (project root `assembly_annotation_course/`):
+
+```
+assemblies/flye/assembly.fasta            input assembly
+assemblies/Trinity/Trinity.tmp.fasta      input transcripts
+TE_annotation/    scripts/  logs/  output/
+gene_annotation/  scripts/  logs/  output/  maker_*.ctl
+```
+
+In this repository the scripts are grouped by topic. To run them, copy them into the `scripts/` folder of `TE_annotation/` or `gene_annotation/` (the wrapper scripts call `$WORKDIR/scripts/*.R`). Create `logs/` first and submit from the project folder, e.g. `cd gene_annotation; sbatch scripts/01-run_maker.sh`.
+
+Order of execution:
+
+1. TE annotation: `01-run_EDTA.sh`, `02-run_TEsorter_full_length_LTRs.sh`, then `03-full_length_LTRs_identity_copy.R` inside `output/LTR_full_length/`.
+2. Gene annotation: copy `maker_*.ctl` to `gene_annotation/` and edit `maker_opts.ctl` (genome, est, rmlib), then `01-run_maker.sh` and `02-merge_maker.sh`.
+3. Manual step: copy the merged files (`assembly.all.maker.noseq.gff`, `assembly.all.maker.proteins.fasta`, `assembly.all.maker.transcripts.fasta`) from `output/MAKER/assembly.maker.output/` to `output/MAKER/`.
+4. Then `03-interproscan_filter.sh`, `04-busco_agat.sh`, `05-plot_structural_qc.sh` (needs the EDTA TE GFF3), `06-blastp_functional.sh`, `07-run_genespace.sh` and `08-process_pangenome.sh`.
