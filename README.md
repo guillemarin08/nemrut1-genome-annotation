@@ -14,7 +14,7 @@ The scripts were run on the IBU cluster (SLURM, Apptainer containers). Paths are
 | 01_TE_annotation | 02-run_TEsorter_full_length_LTRs.sh | Clade classification of intact LTR retrotransposons (TEsorter 1.3.0, REXdb-plant) |
 | 01_TE_annotation | 03-full_length_LTRs_identity_copy.R | Identity between the two LTRs of each element, by clade and pooled |
 | 01_TE_annotation | 04-annotation_circlize.R, 05-parseRM.pl, 06-plot_div.R | Gypsy/Copia circos, RepeatMasker parser (parseRM.pl, by A. Kapusta) and divergence landscape in Mbp |
-| 02_gene_annotation | maker_*.ctl, 01-run_maker.sh | Gene prediction with MAKER 3.01.03 (Sha transcripts, TAIR10 and UniProt proteins, Augustus, SNAP) |
+| 02_gene_annotation | maker_*.ctl, 01-run_maker.sh | Gene prediction with MAKER 3.01.03 (Sha transcripts, TAIR10 and UniProt proteins, Augustus arabidopsis model) |
 | 02_gene_annotation | 02-merge_maker.sh | Merge MAKER output |
 | 02_gene_annotation | 03-interproscan_filter.sh | ID renaming, InterProScan 5.70 (Pfam), AED, quality filter (AED < 1 and/or Pfam) |
 | 02_gene_annotation | 04-busco_agat.sh | BUSCO 5.4.2 (brassicales_odb10) and AGAT 1.4.1 statistics |
