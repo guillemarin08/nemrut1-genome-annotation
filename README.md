@@ -1,6 +1,6 @@
-# Nemrut-1 genome annotation (Arabidopsis thaliana)
+# Nemrut-1 genome annotation (*Arabidopsis thaliana*)
 
-Scripts for the annotation of accession **Nemrut-1** (A. thaliana, Turkey; Lian et al. 2024), written for the course *Organization and annotation of eukaryote genomes* (UE-SBL.30004, AS-2026).
+Scripts for the annotation of accession **Nemrut-1** (*A. thaliana*, Turkey; Lian et al. 2024), written for the course *Organization and annotation of eukaryote genomes* (UE-SBL.30004, AS-2026).
 
 Author: Guillermo Marín García
 
