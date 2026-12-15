@@ -4,6 +4,8 @@ Scripts for the annotation of accession **Nemrut-1** (*A. thaliana*, Turkey; Lia
 
 Author: Guillermo Marín García
 
+This is **part 2 of 2** of the Nemrut-1 genome project. Part 1, the *de novo* assembly from PacBio HiFi reads (Flye, hifiasm, LJA) and the Trinity transcriptome used here as inputs, is in [assembly_annotation](https://github.com/guillemarin08/assembly_annotation).
+
 The scripts were run on the IBU cluster (SLURM, Apptainer containers). Paths are those of the cluster and must be edited to run them elsewhere. Input and result files are not included.
 
 ## Pipeline
